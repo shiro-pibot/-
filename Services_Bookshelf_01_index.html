@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Services Bookshelf</title>
+<link rel="stylesheet" href="./Services_Bookshelf_02_style.css">
+</head>
+<body>
+<div class="carrd-services" id="carrd-services">
+<span id="services" aria-hidden="true"></span>
+<div class="cs-debug">Services: script not running yet…</div>
+<span class="static-petal" style="left:5%;animation-delay:-1s"></span>
+<span class="static-petal" style="left:14%;animation-delay:-7s"></span>
+<span class="static-petal" style="left:23%;animation-delay:-3s"></span>
+<span class="static-petal" style="left:32%;animation-delay:-9s"></span>
+<span class="static-petal" style="left:41%;animation-delay:-5s"></span>
+<span class="static-petal" style="left:50%;animation-delay:-11s"></span>
+<span class="static-petal" style="left:59%;animation-delay:-2s"></span>
+<span class="static-petal" style="left:68%;animation-delay:-8s"></span>
+<span class="static-petal" style="left:77%;animation-delay:-4s"></span>
+<span class="static-petal" style="left:86%;animation-delay:-10s"></span>
+<span class="static-petal" style="left:95%;animation-delay:-6s"></span>
+<svg class="corner-flower" viewBox="0 0 300 300" fill="none" aria-hidden="true">
+<defs>
+<g id="services-sakura">
+<path d="M0 2 C-12 -20 -40 -23 -39 -5 C-38 8 -17 13 0 5Z" fill="currentColor"/>
+<path d="M0 2 C-12 -20 -40 -23 -39 -5 C-38 8 -17 13 0 5Z" fill="currentColor" transform="rotate(72)"/>
+<path d="M0 2 C-12 -20 -40 -23 -39 -5 C-38 8 -17 13 0 5Z" fill="currentColor" transform="rotate(144)"/>
+<path d="M0 2 C-12 -20 -40 -23 -39 -5 C-38 8 -17 13 0 5Z" fill="currentColor" transform="rotate(216)"/>
+<path d="M0 2 C-12 -20 -40 -23 -39 -5 C-38 8 -17 13 0 5Z" fill="currentColor" transform="rotate(288)"/>
+<circle cx="0" cy="0" r="6" fill="currentColor" opacity="0.65"/>
+</g>
+</defs>
+<path d="M10 296 C45 238 78 191 122 149 C151 121 174 95 198 62" stroke="currentColor" stroke-width="3" stroke-linecap="round" opacity="0.72"/>
+<path d="M78 192 C99 174 119 153 132 125" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity="0.66"/>
+<path d="M122 149 C148 151 170 143 188 126" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity="0.66"/>
+<path d="M151 121 C157 102 169 84 186 69" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity="0.66"/>
+<path d="M174 95 C202 99 225 92 244 78" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity="0.66"/>
+<use href="#services-sakura" transform="translate(122 149) scale(0.9)"/>
+<use href="#services-sakura" transform="translate(132 125) scale(0.72)"/>
+<use href="#services-sakura" transform="translate(188 126) scale(0.78)"/>
+<use href="#services-sakura" transform="translate(186 69) scale(0.68)"/>
+<use href="#services-sakura" transform="translate(244 78) scale(0.82)"/>
+<use href="#services-sakura" transform="translate(198 62) scale(0.62)"/>
+</svg>
+
+<section class="shelf" aria-label="Services shelf"><div class="stage"></div></section>
+
+<div class="caption" aria-live="polite">
+  <div class="cap-line cap-title"></div>
+  <div class="cap-line cap-sub"></div>
+  <div class="cap-line cap-year"></div>
+  <button type="button" class="play-tag" aria-label="Open samples">
+    <svg width="8" height="9" viewBox="0 0 8 9" aria-hidden="true"><polygon points="0,0.5 8,4.5 0,8.5" fill="currentColor"/></svg>
+    <span>View samples</span>
+  </button>
+</div>
+
+<button type="button" class="arrow prev" aria-label="Previous service">
+  <svg width="18" height="10" viewBox="0 0 18 10" fill="none" aria-hidden="true"><path d="M5 1L1 5L5 9M1 5H17" stroke="currentColor" stroke-width="1.2" stroke-linecap="square"/></svg>
+</button>
+<button type="button" class="arrow next" aria-label="Next service">
+  <svg width="18" height="10" viewBox="0 0 18 10" fill="none" aria-hidden="true"><path d="M13 1L17 5L13 9M17 5H1" stroke="currentColor" stroke-width="1.2" stroke-linecap="square"/></svg>
+</button>
+
+<div class="sheet" role="dialog" aria-modal="true" aria-label="Samples">
+  <button type="button" class="sheet-close">Close / 閉じる</button>
+  <div class="k-stage">
+    <div class="horizon-line"></div>
+    <canvas class="glcanvas"></canvas>
+    <div class="webgl-fallback"></div>
+    <main class="orbital-viewport"></main>
+    <nav class="hud-bottom" aria-label="Image selector"></nav>
+    <div class="fullscreen-overlay"><div class="fullscreen-frame"></div></div>
+    <div class="fullscreen-credit"></div>
+  </div>
+  <div class="sheet-title"></div>
+</div>
+</div>
+<script src="./Services_Bookshelf_03_loader.js"></script>
+</body>
+</html>
