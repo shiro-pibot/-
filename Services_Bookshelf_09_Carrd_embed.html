@@ -1,0 +1,36 @@
+<iframe
+  id="services-bookshelf-frame"
+  title="Services bookshelf"
+  src="https://shiro-pibot.github.io/-/Services_Bookshelf_01_index.html"
+  style="display:block;width:100%;height:calc(100vh - 70px);min-height:620px;border:0;">
+</iframe>
+<script>
+(function () {
+  const frame = document.getElementById('services-bookshelf-frame');
+  if (!frame) return;
+
+  function getTheme() {
+    if (window.CarrdTheme && typeof window.CarrdTheme.get === 'function') {
+      return window.CarrdTheme.get();
+    }
+    return localStorage.getItem('carrd-sakura-theme') || 'light';
+  }
+
+  function sendTheme(theme) {
+    frame.contentWindow.postMessage({
+      type: 'services-bookshelf-theme',
+      theme: theme === 'dark' ? 'dark' : 'light'
+    }, 'https://shiro-pibot.github.io');
+  }
+
+  frame.addEventListener('load', function () {
+    sendTheme(getTheme());
+  });
+
+  document.addEventListener('carrd-theme-change', function (event) {
+    sendTheme(event.detail && event.detail.theme);
+  });
+
+  sendTheme(getTheme());
+})();
+</script>
