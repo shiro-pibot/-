@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="./KineticImage_NEW_02_style.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kinetic Image Carousel- WebGL2</title>
+  </head>
+  <body>
+    <div class="loader" id="loader">
+        <div class="loader-mark">
+            <div class="loader-ring"></div>
+            <div class="loader-ring"></div>
+            <div class="loader-ring"></div>
+            <div class="loader-core"></div>
+        </div>
+        
+        <div class="loader-bar">
+            <div class="loader-bar-fill" id="loaderFill"></div>
+        </div>
+        <div class="loader-percent" id="loaderPercent">0%</div>
+    </div>
+
+    <div class="space-grid"></div>
+    <div class="horizon-line"></div>
+    <canvas id="glcanvas"></canvas>
+
+    <div class="webgl-fallback" id="webglFallback">
+        WebGL 2.0 is unavailable on this browser or device. Please enable hardware acceleration.
+    </div>
+
+    <header class="hud-top">
+        <div class="hud-title">
+            <h1>Waves & Surfaces</h1>
+            <p>OPTICAL EXPERIMENTS // WEBGL SHADERS</p>
+            <p>how to animate a still image</p>
+        </div>
+
+    </header>
+
+    <main class="orbital-viewport" id="viewport">
+        <!-- Card 1 -->
+        <div class="specimen-card"
+             role="button"
+             tabindex="0"
+             aria-label="01 Domain Warping"
+             data-index="0"
+             data-title="01 // domain warping"
+             data-author="Matt Hardy"
+             data-author-url="https://unsplash.com/@matthardy"
+             data-src="https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=1600&q=85"
+             data-seed="0.0"
+             data-mode="0">
+            <div class="specimen-label">
+                <span class="specimen-name">01 // DOMAIN WARPING</span>
+                <span class="specimen-action">[ CLICK IMAGE ]</span>
+            </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="specimen-card"
+             role="button"
+             tabindex="0"
+             aria-label="02 Transverse Waves"
+             data-index="1"
+             data-title="02 // transverse waves"
+             data-author="Milad Fakurian"
+             data-author-url="https://unsplash.com/@fakurian"
+             data-src="https://images.unsplash.com/photo-1600673736081-50451fd6e9eb?auto=format&fit=crop&w=1600&q=85"
+             data-seed="2.1"
+             data-mode="1">
+            <div class="specimen-label">
+                <span class="specimen-name">02 // TRANSVERSE WAVES</span>
+                <span class="specimen-action">[ CLICK IMAGE ]</span>
+            </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="specimen-card"
+             role="button"
+             tabindex="0"
+             aria-label="03 Dilation Wave"
+             data-index="2"
+             data-title="03 // dilation wave"
+             data-author="Nagy Arnold"
+             data-author-url="https://unsplash.com/@arnold_nagy"
+             data-src="https://images.unsplash.com/photo-1522151656182-013606406818?auto=format&fit=crop&w=1600&q=85"
+             data-seed="4.5"
+             data-mode="2">
+            <div class="specimen-label">
+                <span class="specimen-name">03 // DILATION WAVE</span>
+                <span class="specimen-action">[ CLICK IMAGE ]</span>
+            </div>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="specimen-card"
+             role="button"
+             tabindex="0"
+             aria-label="04 Damped Vortex"
+             data-index="3"
+             data-title="04 // damped vortex"
+             data-author="Waldemar Brandt"
+             data-author-url="https://unsplash.com/@waldemarbrandt67w"
+             data-src="https://images.unsplash.com/photo-1603397271039-4f3f1f863630?auto=format&fit=crop&w=1600&q=85"
+             data-seed="6.8"
+             data-mode="3">
+            <div class="specimen-label">
+                <span class="specimen-name">04 // DAMPED VORTEX</span>
+                <span class="specimen-action">[ CLICK IMAGE ]</span>
+            </div>
+        </div>
+
+        <!-- Card 5 -->
+        <div class="specimen-card"
+             role="button"
+             tabindex="0"
+             aria-label="05 Surface Ripples"
+             data-index="4"
+             data-title="05 // surface ripples"
+             data-author="Vladislav Igumnov"
+             data-author-url="https://unsplash.com/fr/@hansis666"
+             data-src="https://images.unsplash.com/photo-1669843136865-ec263be282d8?auto=format&fit=crop&w=1600&q=85"
+             data-seed="8.3"
+             data-mode="4">
+            <div class="specimen-label">
+                <span class="specimen-name">05 // SURFACE RIPPLES</span>
+                <span class="specimen-action">[ CLICK IMAGE ]</span>
+            </div>
+        </div>
+
+        <!-- Card 6 -->
+        <div class="specimen-card"
+             role="button"
+             tabindex="0"
+             aria-label="06 Dilation Waves"
+             data-index="5"
+             data-title="06 // dilation waves"
+             data-author="Jené Stephaniuk"
+             data-author-url="https://unsplash.com/@jenestephaniuk"
+             data-src="https://images.unsplash.com/photo-1599753446431-ef1b500f505e?auto=format&fit=crop&w=1600&q=85"
+             data-seed="3.3"
+             data-mode="2">
+            <div class="specimen-label">
+                <span class="specimen-name">06 // DILATION WAVES</span>
+                <span class="specimen-action">[ CLICK IMAGE ]</span>
+            </div>
+        </div>
+    </main>
+
+    <nav class="hud-bottom" id="navDock" aria-label="Specimen selector">
+        <button class="nav-pill active" data-target="0">01</button>
+        <button class="nav-pill" data-target="1">02</button>
+        <button class="nav-pill" data-target="2">03</button>
+        <button class="nav-pill" data-target="3">04</button>
+        <button class="nav-pill" data-target="4">05</button>
+        <button class="nav-pill" data-target="5">06</button>
+    </nav>
+
+    <div class="fullscreen-overlay" id="fsOverlay">
+        <div class="fullscreen-frame" id="fsFrame"></div>
+    </div>
+    <div class="fullscreen-credit" id="fsCredit"></div>
+
+    <script src="./KineticImage_NEW_03_script_01.js"></script>
+    <script src="./KineticImage_NEW_04_script_02.js"></script>
+    <script src="./KineticImage_NEW_05_script_03.js"></script>
+    <script src="./KineticImage_NEW_06_script_04.js"></script>
+
+    <!--Bouton fullscreen-->
+    <script>
+        (function() {
+            const expandIcon = `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>`;
+            const compressIcon = `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3v3a2 2 0 0 1-2 2H3m18 0h-3a2 2 0 0 1-2-2V3m0 18v-3a2 2 0 0 1 2-2h3M3 16h3a2 2 0 0 1 2 2v3"/></svg>`;
+
+            function createButton() {
+                const fullscreenBtn = document.createElement('button');
+                fullscreenBtn.setAttribute('aria-label', 'Fullscreen');
+
+                Object.assign(fullscreenBtn.style, {
+                    all: 'unset',
+                    position: 'fixed',
+                    bottom: '20px',
+                    right: '20px',
+                    width: '44px',
+                    height: '44px',
+                    borderRadius: '50%',
+                    background: 'rgba(0, 0, 0, 0.6)',
+                    backdropFilter: 'blur(10px)',
+                    border: '1px solid rgba(255,255,255,0.2)',
+                    color: 'white',
+                    cursor: 'pointer',
+                    zIndex: '1000',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    transition: 'all 0.3s ease'
+                });
+
+                fullscreenBtn.innerHTML = expandIcon;
+
+                fullscreenBtn.addEventListener('mouseenter', () => {
+                    fullscreenBtn.style.background = 'rgba(0, 0, 0, 0.2)';
+                });
+
+                fullscreenBtn.addEventListener('mouseleave', () => {
+                    fullscreenBtn.style.background = 'rgba(0, 0, 0, 0.6)';
+                });
+
+                function toggleFullscreen() {
+                    if (!document.fullscreenElement) {
+                        document.documentElement.requestFullscreen()
+                            .then(() => updateIcon(true, fullscreenBtn))
+                            .catch(err => console.error(`Fullscreen error: ${err.message}`));
+                    } else {
+                        document.exitFullscreen()
+                            .then(() => updateIcon(false, fullscreenBtn))
+                            .catch(err => console.error(`Exit fullscreen error: ${err.message}`));
+                    }
+                }
+
+                fullscreenBtn.addEventListener('click', toggleFullscreen);
+
+                document.addEventListener('fullscreenchange', () => {
+                    updateIcon(!!document.fullscreenElement, fullscreenBtn);
+                });
+
+                document.body.appendChild(fullscreenBtn);
+            }
+
+            function updateIcon(isFullscreen, btn) {
+                btn.innerHTML = isFullscreen ? compressIcon : expandIcon;
+                btn.setAttribute('aria-label', isFullscreen ? 'Exit fullscreen' : 'Fullscreen');
+            }
+
+            createButton();
+        })();
+    </script>
+  </body>
+</html>
