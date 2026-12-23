@@ -195,4 +195,4 @@ return { open, close };
   // One book per service. Optional fields: note (extra caption line, e.g. a price),
   // images: [ 'url', ... ] (carousel images for that book), soon: true (book can't be opened).
   const SERVICES = [
-    { title: 'Design & Reference Sheet', short: 'Reference Sheet', jp: 'キャラデザ・設定画',   note: 'From 400 USD', color: '#f2a7b7', ink: '#2a1b20' },
+    { title: 'Design & Reference Sheet', short: 'Reference Sheet', jp: 'キャラデザ・設定画',   note: 'From 400 USD', color: '#f2a7b7', ink: '#2a1b20' ['https://file.garden/ainp149KFjGE8fR7/carrd_assets/makane_character_img.png']},
