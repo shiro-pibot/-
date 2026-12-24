@@ -1,5 +1,5 @@
 /* ============================================================
-   SERVICES BOOKSHELF - CONFIG  (the only file you need to edit)
+   SERVICES BOOKSHELF - CONFIG  (edits file)
    ------------------------------------------------------------
    Per service ("book") you can set:
      title, short, jp, note   texts of the book and its caption
@@ -13,7 +13,7 @@
    Images can be full links (https://...) or files of this repository (./images/name.png).
    ============================================================ */
 
-// How the sample images fit inside the 16:9 frame of the carousel:
+// Sample images fit inside the 16:9 frame of the carousel:
 // 'contain' = the whole image is shown with its own proportions (nothing is cropped or stretched)
 // 'fill'    = stretches every image to the frame (old behavior)
 const IMAGE_FIT = 'contain';
@@ -36,7 +36,7 @@ const SERVICES = [
   { title: 'Half Character',  short: 'Half Character',  jp: '半身イラスト', note: 'From 150 USD', color: '#c9637f', ink: '#fff4f6' },
   { title: 'Full Character',  short: 'Full Character',  jp: '全身イラスト', note: 'From 200 USD', color: '#efe6dc', ink: '#2a2326' },
   { title: 'Chibi',           short: 'Chibi',           jp: 'ちびキャラ',       note: 'From 150 USD', color: '#f9d3dc', ink: '#2a1b20' },
-  { title: 'Sketchpage',      short: 'Sketchpage',      jp: 'ラフスケッチ',   note: 'From 400 USD', color: '#3a3340', ink: '#f3ece4' },
+  { title: 'Sketchpage',      short: 'Sketchpage',      jp: 'ラフスケッチ',   note: 'From 400 USD', color: '#3a3340', ink: '#f3ece4', soon: true },
   { title: 'Coming Soon',     short: 'Coming Soon',     jp: '近日公開',         note: 'In preparation', color: '#8a8588', ink: '#ffffff', soon: true }
 ];
 
