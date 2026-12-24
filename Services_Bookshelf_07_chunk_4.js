@@ -155,7 +155,7 @@ const f = SERVICES[idx];
 swapLine(capTitle, f.title, dir, immediate);
 swapLine(capSub, f.jp, dir, immediate);
 swapLine(capYear, f.note || '\u00a0', dir, immediate);
-playLabel.textContent = f.soon ? 'Coming soon' : 'View samples';
+playLabel.textContent = f.soon ? 'Unavailable' : 'View samples';
 playTag.disabled = !!f.soon;
 updateTabIndicator();
 }
