@@ -14,8 +14,8 @@
    ============================================================ */
 
 // Sample images fit inside the 16:9 frame of the carousel:
-// 'contain' = the whole image is shown with its own proportions (nothing is cropped or stretched)
-// 'fill'    = stretches every image to the frame (old behavior)
+// 'contain' = the whole image is shown with its own proportions
+// 'fill'    = stretches every image to the frame
 const IMAGE_FIT = 'contain';
 
 // Images shown in the carousel when a service has no own "images" list.
