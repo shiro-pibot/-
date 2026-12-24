@@ -33,13 +33,13 @@ const DEFAULT_IMAGES = [
 const SERVICES = [
   { title: 'Design & Reference Sheet', short: 'Reference Sheet', jp: 'キャラデザ・設定画',   note: 'From 400 USD', color: '#f2a7b7', ink: '#2a1b20' },
   { title: 'Portrait',        short: 'Portrait',        jp: 'バストアップ',     note: 'From 100 USD', color: '#1d1d20', ink: '#f3ece4' 
-            images: ['https://file.garden/ainp149KFjGE8fR7/carrd_assets/sample%20images/portraits/image01.png']
-            images: ['https://file.garden/ainp149KFjGE8fR7/carrd_assets/sample%20images/portraits/image02.png']
-            images: ['https://file.garden/ainp149KFjGE8fR7/carrd_assets/sample%20images/portraits/image03.png']
-            images: ['https://file.garden/ainp149KFjGE8fR7/carrd_assets/sample%20images/portraits/image04.png']
-            images: ['https://file.garden/ainp149KFjGE8fR7/carrd_assets/sample%20images/portraits/image05.png']
-            images: ['https://file.garden/ainp149KFjGE8fR7/carrd_assets/sample%20images/portraits/image06.png']
-            images: ['https://file.garden/ainp149KFjGE8fR7/carrd_assets/sample%20images/portraits/image07.png']
+            images: ['https://file.garden/ainp149KFjGE8fR7/carrd_assets/sample%20images/portraits/image01.png',
+            'https://file.garden/ainp149KFjGE8fR7/carrd_assets/sample%20images/portraits/image02.png', 
+            'https://file.garden/ainp149KFjGE8fR7/carrd_assets/sample%20images/portraits/image03.png', 
+            'https://file.garden/ainp149KFjGE8fR7/carrd_assets/sample%20images/portraits/image04.png', 
+            'https://file.garden/ainp149KFjGE8fR7/carrd_assets/sample%20images/portraits/image05.png', 
+            'https://file.garden/ainp149KFjGE8fR7/carrd_assets/sample%20images/portraits/image06.png', 
+            'https://file.garden/ainp149KFjGE8fR7/carrd_assets/sample%20images/portraits/image07.png']
                                                                                                   },
   { title: 'Half Character',  short: 'Half Character',  jp: '半身イラスト', note: 'From 150 USD', color: '#c9637f', ink: '#fff4f6' },
   { title: 'Full Character',  short: 'Full Character',  jp: '全身イラスト', note: 'From 200 USD', color: '#efe6dc', ink: '#2a2326',
