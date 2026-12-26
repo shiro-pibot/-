@@ -1,6 +1,5 @@
 /* ============================================================
-   FRONT PAGE - BACKGROUND DETAILS ("HUD")
-   Hosted file: loaded by a one-line embed on the Carrd site.
+   FRONT PAGE - BACKGROUND DETAILS ("HUD") 
    ============================================================ */
 (() => {
   /* ===== EDITATBLES ===== */
@@ -275,10 +274,10 @@
       root.appendChild(hud);
     }
 
-    // constellation over the corner flower (the dots follow the blossoms on every screen size)
-    const FLOWER_POINTS = [[186, 69, 0], [244, 78, 1], [188, 126, 0], [122, 149, 0]]; // blossom centers (the flower drawing is 300 x 300)
-    const FLOWER_LINKS = [[0, 1], [0, 2], [2, 3]];  // which flower points are connected
-    const FAR_DOT = { x: 6, y: 22, to: 1 };         // top-left dot (% of the frame) connected to flower point number 1
+    // constellation over the corner flower
+    const FLOWER_POINTS = [[186, 69, 0], [244, 78, 1], [188, 126, 0], [122, 149, 0]]; 
+    const FLOWER_LINKS = [[0, 1], [0, 2], [2, 3]];  
+    const FAR_DOT = { x: 6, y: 22, to: 1 };         
     const con = document.createElement('div');
     con.className = 'const';
     con.style.cssText = 'position:absolute;inset:0;';
@@ -299,7 +298,6 @@
       const far = [b.left + (FAR_DOT.x / 100) * b.width, b.top + (FAR_DOT.y / 100) * b.height];
       const lines = FLOWER_LINKS.map(l => [pts[l[0]], pts[l[1]]]).concat([[far, pts[FAR_DOT.to]]]);
       conSvg.innerHTML = lines.map(l => '<line x1="' + l[0][0] + '" y1="' + l[0][1] + '" x2="' + l[1][0] + '" y2="' + l[1][1] + '"/>').join('');
-      // dot 0 = the far dot (top-left), dots 1... = the flower points: dots and lines use exactly the same numbers
       conDots[0].style.left = far[0] + 'px'; conDots[0].style.top = far[1] + 'px';
       pts.forEach((p, i) => { conDots[i + 1].style.left = p[0] + 'px'; conDots[i + 1].style.top = p[1] + 'px'; });
     };
@@ -307,7 +305,7 @@
     if ('ResizeObserver' in window) {
       const ro = new ResizeObserver(layoutConstellation);
       ro.observe(root);
-      ro.observe(hud.querySelector('.hud-frame')); // also when the frame itself changes size (style/fonts finishing to load)
+      ro.observe(hud.querySelector('.hud-frame'));
     }
     window.addEventListener('resize', layoutConstellation);
     window.addEventListener('load', layoutConstellation);
@@ -315,7 +313,7 @@
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(layoutConstellation);
     [300, 1200, 2800].forEach(ms => setTimeout(layoutConstellation, ms));
 
-    // coordinates follow the mouse (ruler marker, timeline marker and the X / Y readout)
+    
     const frame = hud.querySelector('.hud-frame');
     const rMark = hud.querySelector('[data-rmark]');
     const tMark = hud.querySelector('[data-tmark]');
@@ -340,7 +338,7 @@
       }, { passive: true });
     }
 
-    // the spiral draws itself every time this page opens
+    
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let timer = 0, first = true;
     const play = () => {
