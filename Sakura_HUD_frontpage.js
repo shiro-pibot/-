@@ -195,9 +195,9 @@
       '<span class="lt top fd" style="left:10px;--del:.5s">A</span>' +
       '<span class="lt top fd" style="left:38.2%;margin-left:8px;--del:.6s">B</span>' +
       '<span class="lt top fd" style="right:10px;--del:.7s">F</span>' +
-      '<span class="lt bot fd" style="left:10px;--del:.8s">C</span>' +
+      '<span class="lt bot fd" style="left:10px;--del:.8s">X</span>' +
       '<span class="lt bot fd" style="left:61.8%;margin-left:8px;--del:.9s">D</span>' +
-      '<span class="lt bot fd" style="right:10px;--del:1s">G</span>' +
+      '<span class="lt bot fd" style="right:10px;--del:1s">Y</span>' +
       '<span class="lb fd" style="top:12px;left:50%;transform:translateX(-50%);--del:.8s">2×0.618</span>' +
       '<span class="lb fd" style="bottom:36px;left:calc(61.8% + 28px);color:var(--hud-strong);--del:1.1s">1.618</span>' +
 
